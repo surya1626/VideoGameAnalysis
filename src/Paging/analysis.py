@@ -1,8 +1,7 @@
 import streamlit as st
-from db import get_connection
 import pandas as pd
 from utils.analyticalQueries import questions
-from utils.analysisUtils import get_games_data ,get_games_sales_data,Q1
+from utils.analysisUtils import get_games_data ,get_games_sales_data
 
 def app():
     st.header("🧠 Analytical Insights")
@@ -29,15 +28,3 @@ def app():
     st.dataframe(df, use_container_width=True)
     st.pyplot(fig)
     print(query)
-    # st.subheader("📄 SQL Query")
-    # st.code(query, language="sql")
-    # conn = get_connection()
-    # with st.spinner("Running query..."):
-    #     with conn.cursor() as cursor:
-    #         cursor.execute(query)
-    #         rows = cursor.fetchall()
-    # if rows:
-    #     df = pd.DataFrame(rows)
-    #     st.dataframe(df, width="stretch")
-    # else:
-    #     st.warning("No data returned")

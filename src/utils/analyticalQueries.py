@@ -1,4 +1,4 @@
-from utils.analysisUtils import Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q17,Q18,Q19,Q21,Q22,Q23,Q24,Q25,Q26,Q27,Q28,Q29,Q30
+from utils.analysisUtils import Q1,Q2,Q3,Q4,Q5,Q6,Q7,Q8,Q9,Q10,Q11,Q12,Q13,Q14,Q15,Q16,Q17,Q18,Q19,Q21,Q22,Q23,Q24,Q25,Q26,Q27,Q28,Q29,Q30
 
 
 questions = {
@@ -17,7 +17,7 @@ questions = {
     "🏢 Who are the top publishers by sales?": Q13,
     "🔝 Which games are the top 10 best-sellers globally?": Q14,
     "🧭 How do regional sales compare for specific platforms?": Q15,
-    # "📈 How has the market evolved by platform over time?": Q16,
+    "📈 How has the market evolved by platform over time?": Q16,
     "📍 What are the regional genre preferences?": Q17,
     "🔄 What’s the yearly sales change per region?": Q18,
     "🧮 What is the average sales per publisher?": Q19,

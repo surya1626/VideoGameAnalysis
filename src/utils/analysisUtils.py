@@ -291,6 +291,36 @@ def Q15(video_games,vgsales):
     fig.tight_layout()
     return RegionalSalesCompare, fig
 
+def Q16(video_games, vgsales):
+    vgsales["Global_Sales"] = pd.to_numeric(
+        vgsales["Global_Sales"], errors="coerce"
+    )
+    vgsales["Year"] = pd.to_numeric(
+        vgsales["Year"], errors="coerce"
+    )
+    marketEvolvedByTime = (vgsales.groupby(["Platform","Year"]).agg(Global_Sales = ("Global_Sales","sum")).sort_values("Global_Sales",ascending=False).reset_index())
+    platform_trend = marketEvolvedByTime.pivot(
+        index="Year",
+        columns="Platform",
+        values="Global_Sales"
+    ) .fillna(0) 
+
+    print(platform_trend.reset_index())
+    fig, ax = plt.subplots(figsize=(14, 8))
+    platform_trend.plot(
+        kind="area",
+        alpha=0.8,
+        ax=ax
+    )
+    ax.set_title("Platform Market Evolution Over Time")
+    ax.set_xlabel("Year")
+    ax.set_ylabel("Global Sales")
+    ax.legend(
+        bbox_to_anchor=(1.05, 1),
+        loc="upper left"
+    )
+    return platform_trend.reset_index(), fig
+
 def Q17(video_games,vgsales):
     genre_region = vgsales.groupby("Genre",as_index=False)[["NA_Sales","EU_Sales","JP_Sales","Other_Sales"]].sum()
     x = np.arange(len(genre_region["Genre"]))
